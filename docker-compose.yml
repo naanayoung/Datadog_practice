@@ -1,0 +1,17 @@
+services:
+  app:
+    image: python:3.11-slim
+    container_name: demo-app
+    command: bash -lc "pip install flask && python /app/app.py"
+    volumes:
+      - ./app.py:/app/app.py
+  
+  nginx:
+    image: nginx:latest
+    container_name: demo-nginx
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
